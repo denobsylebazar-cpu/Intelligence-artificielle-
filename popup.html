@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { width: 320px; font-family: system-ui; padding: 12px; }
+    .field { margin-bottom: 10px; }
+    label { display: block; margin-bottom: 4px; font-size: 13px; }
+    input { width: 100%; padding: 6px; font-size: 13px; box-sizing: border-box; }
+    button { width: 100%; padding: 8px; font-size: 13px; cursor: pointer; }
+    .status { padding: 8px; border-radius: 4px; font-size: 12px; margin-top: 10px; }
+    .status.running { background: #e8f5e9; color: #2e7d32; }
+    .status.stopped { background: #f5f5f5; color: #616161; }
+    .status.error { background: #fdeaea; color: #c62828; }
+    .controls { display: flex; gap: 4px; margin-top: 8px; }
+    .controls button { flex: 1; }
+  </style>
+</head>
+<body>
+  <h3 style="margin: 0 0 12px;">Agent 6 Capture</h3>
+  <div class="field">
+    <label>URL YouTube (donnée par l'utilisateur)</label>
+    <input type="url" id="urlInput" placeholder="https://youtube.com/watch?v=..." />
+  </div>
+  <button id="btnStart">Ouvrir la vidéo</button>
+  <button id="btnCapturer" style="margin-top: 6px; background: #2e7d32; color: white;">Démarrer la capture sur cet onglet</button>
+  <p style="font-size: 12px; color: #616161; margin: 8px 0 0;">Pour capturer : va sur l'onglet de la vidéo, clique l'icône de l'extension, puis ce bouton vert — Chrome exige ton geste sur l'onglet lui-même.</p>
+  <button id="btnPhoto" style="margin-top: 6px;">📸 Photo test de l'onglet</button>
+  <p style="font-size: 12px; color: #616161; margin: 8px 0 0;">La photo test photographie l'onglet par un AUTRE chemin que le flux : elle dit si l'onglet peut être photographié, ou si c'est le chemin du flux qui noircit les images. La photo arrive dans partages/flux, comme les autres.</p>
+  <button id="btnStop" style="margin-top: 6px; background: #ef5350; color: white;">Arrêter</button>
+  <div class="controls">
+    <button id="btnPlay" title="Lecture">▶</button>
+    <button id="btnPause" title="Pause">⏸</button>
+  </div>
+  <div class="field">
+    <label>Volume</label>
+    <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.7" />
+  </div>
+  <div id="status" class="status stopped">Arrêté</div>
+  <script src="popup.js"></script>
+</body>
+</html>
